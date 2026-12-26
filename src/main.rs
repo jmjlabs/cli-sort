@@ -27,7 +27,11 @@ impl From<AlgoArg> for Algorithm {
 }
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-sort", version, about = "Sort lines of text files or standard input")]
+#[command(
+    name = "cli-sort",
+    version,
+    about = "Sort lines of text files or standard input"
+)]
 struct Cli {
     /// Output only the first of an equal run
     #[arg(short = 'u', long = "unique")]
@@ -74,10 +78,18 @@ fn main() -> ExitCode {
         ignore_case: cli.ignore_case,
         key_field: cli.key,
         delimiter: cli.delimiter,
-        algorithm: if cli.random { Algorithm::Random } else { cli.algo.into() },
+        algorithm: if cli.random {
+            Algorithm::Random
+        } else {
+            cli.algo.into()
+        },
     };
 
-    let inputs = if cli.files.is_empty() { vec!["-".to_string()] } else { cli.files };
+    let inputs = if cli.files.is_empty() {
+        vec!["-".to_string()]
+    } else {
+        cli.files
+    };
     let mut lines = Vec::new();
 
     for path in &inputs {

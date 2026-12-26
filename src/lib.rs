@@ -184,9 +184,20 @@ mod tests {
             .collect::<Vec<_>>();
         let expected = vec!["alpha", "alpha", "bravo", "charlie", "delta"];
 
-        for algo in [Algorithm::Standard, Algorithm::Merge, Algorithm::Quick, Algorithm::Heap] {
+        for algo in [
+            Algorithm::Standard,
+            Algorithm::Merge,
+            Algorithm::Quick,
+            Algorithm::Heap,
+        ] {
             let mut v = base.clone();
-            sort_lines(&mut v, SortOptions { algorithm: algo, ..Default::default() });
+            sort_lines(
+                &mut v,
+                SortOptions {
+                    algorithm: algo,
+                    ..Default::default()
+                },
+            );
             assert_eq!(v, expected, "failed for {algo:?}");
         }
     }
