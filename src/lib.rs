@@ -2,6 +2,9 @@ use std::cmp::Ordering;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub enum Algorithm {
     #[default]

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-sort — Multi-Algorithm Line Sorter | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly)</div>
+      <h1>cli-sort</h1>
+      <p class="subtitle">Sorts lines using standard, merge, quick, heap, or deterministic-hash random ordering with numeric (<code>-n</code>), reverse (<code>-r</code>), unique (<code>-u</code>), and key-column (<code>-k</code>) flags.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Input &amp; Sort Options</span><span>5 Algorithms</span></div>
+      <div class="preset-bar">
+        <button type="button" data-preset="words">Words</button>
+        <button type="button" data-preset="csv">CSV Numeric Key</button>
+      </div>
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="algoSel">Algorithm</label>
+          <select id="algoSel">
+            <option value="standard" selected>Standard (Tim/drift)</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+            <option value="heap">Heap Sort</option>
+            <option value="random">Random (Hash)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="keyField">Key Field (-k, 0=whole)</label>
+          <input id="keyField" type="number" min="0" value="0" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="delimInput">Delimiter (-t, optional)</label>
+        <input id="delimInput" type="text" placeholder="whitespace" />
+      </div>
+      <div class="field-group">
+        <label>Flags</label>
+        <div class="flags-row">
+          <label class="flag-chip"><input type="checkbox" id="flagN" /> -n numeric</label>
+          <label class="flag-chip"><input type="checkbox" id="flagR" /> -r reverse</label>
+          <label class="flag-chip"><input type="checkbox" id="flagU" /> -u unique</label>
+          <label class="flag-chip"><input type="checkbox" id="flagF" /> -f ignore case</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="inputText">stdin Content</label>
+        <textarea id="inputText" spellcheck="false">delta
+alpha
+Charlie
+bravo
+alpha
+</textarea>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Run cli-sort</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Sorted Output</span><span id="algoBadge">standard</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-sort">github.com/jmjlabs/cli-sort</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
